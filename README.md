@@ -31,6 +31,8 @@ MemoryLayer provides semantic long-term memory for AI agents, replacing bloated 
 clawdbot skill install memorylayer
 ```
 
+> **Note for developers:** If cloning from GitHub, run `npm install` first to install dependencies.
+
 ### Setup
 
 ```bash
