@@ -1,39 +1,49 @@
-# MemoryLayer - ClawdBot Skill
+# MemoryLayer ClawdBot Skill
 
-🧠 Semantic memory for AI agents. 95% token savings with vector search.
+Semantic memory for AI agents with **95% token savings**.
 
-## Quick Start
+[![Install with ClawdBot](https://img.shields.io/badge/ClawdBot-Install-blue)](https://clawhub.ai/skills/memorylayer)
+[![Homepage](https://img.shields.io/badge/Homepage-memorylayer.clawbot.hk-green)](https://memorylayer.clawbot.hk)
 
-### 1. Install
+## 🎯 What is MemoryLayer?
+
+MemoryLayer provides semantic long-term memory for AI agents, replacing bloated file-based memory systems with efficient vector search.
+
+**The Problem:**
+- Dumping entire chat history = 10,500+ tokens per request
+- Keyword search misses semantic matches
+- File-based memory doesn't scale
+- **Cost:** $945/month at 30K requests
+
+**The Solution:**
+- Semantic search via embeddings
+- 95% token reduction (10.5K → 500 tokens)
+- <200ms retrieval
+- **Cost:** $45/month at 30K requests
+
+**Savings: $900/month** 💰
+
+## 🚀 Quick Start
+
+### Install
 
 ```bash
 clawdbot skill install memorylayer
 ```
 
-### 2. Sign Up
-
-Visit [memorylayer.clawbot.hk](https://memorylayer.clawbot.hk) and sign up with Google.
-
-**FREE tier includes:**
-- 10,000 operations/month
-- 1GB storage
-- Community support
-
-### 3. Configure
+### Setup
 
 ```bash
-# Option 1: Email/Password
+# Sign up for FREE account at https://memorylayer.clawbot.hk
+# Then configure credentials:
+
 export MEMORYLAYER_EMAIL=your@email.com
 export MEMORYLAYER_PASSWORD=your_password
-
-# Option 2: API Key (recommended)
-export MEMORYLAYER_API_KEY=ml_your_api_key_here
 ```
 
-## Usage
+### Usage
 
-### JavaScript
-
+**JavaScript:**
 ```javascript
 const memory = require('memorylayer');
 
@@ -45,67 +55,141 @@ await memory.remember(
 
 // Search memories
 const results = await memory.search('UI preferences');
-console.log(results[0].content);
+console.log(results[0].content); // "User prefers dark mode UI"
 
 // Get formatted context for prompt injection
 const context = await memory.get_context('user preferences', 5);
-console.log(context);
+// Returns: "## Relevant Memories\n- User prefers dark mode..."
 ```
 
-### Python
-
+**Python:**
 ```python
-from memorylayer_skill import memory
+from memorylayer import memory
 
 # Store
 memory.remember(
-    "Boss prefers direct reporting",
+    "User prefers dark mode UI",
     memory_type="semantic",
-    importance=0.9
+    importance=0.8
 )
 
 # Search
-results = memory.search("preferences")
+results = memory.recall("UI preferences")
 for r in results:
-    print(f"{r['relevance_score']:.2f}: {r['memory']['content']}")
+    print(f"{r.relevance_score:.2f}: {r.memory.content}")
 ```
 
-## Why MemoryLayer?
+## 📊 Token Savings Example
 
-### Token Savings
+**Before MemoryLayer:**
+```python
+# Inject entire memory files
+context = open('MEMORY.md').read()  # 10,500 tokens
+prompt = f"{context}\n\nUser: What are my preferences?"
+```
 
-**Before:** Inject entire memory files (10,500 tokens)  
-**After:** Inject only relevant memories (500 tokens)  
-**Result:** 95% reduction = $900/month savings
+**After MemoryLayer:**
+```python
+# Inject only relevant memories
+context = memory.get_context("user preferences", limit=5)  # ~500 tokens
+prompt = f"{context}\n\nUser: What are my preferences?"
+```
 
-### Speed
+**Result:** 95% token reduction, $900/month savings at scale
 
-- **Sub-200ms** memory retrieval
-- **Vector search** finds relevant context by meaning
-- **Multi-tenant** isolated memory per agent
+## 🌟 Features
 
-## Examples
+- **Semantic Search** - Find by meaning, not keywords
+- **Multi-tenant** - Isolated memory per agent
+- **Fast** - <200ms average search time
+- **Memory Types** - Episodic, semantic, procedural
+- **FREE Plan** - 10,000 operations/month
+- **Dual Language** - JavaScript + Python support
 
-Check out the `examples/` folder:
-- `basic-usage.js` - Simple remember + search
-- `agent-integration.js` - How to use in agent workflows
-- `token-savings-demo.js` - Before/after comparison
+## 📖 API Reference
 
-## Documentation
+### `memory.remember(content, options)`
 
-**Full docs:** See [SKILL.md](./SKILL.md) for complete API reference, advanced usage, and pricing.
+Store a new memory.
 
-**Links:**
-- [Homepage](https://memorylayer.clawbot.hk)
-- [Dashboard](https://dashboard.memorylayer.clawbot.hk)
-- [API Docs](https://memorylayer.clawbot.hk/docs)
+**Parameters:**
+- `content` (string): Memory content
+- `options.type` (string): 'episodic' | 'semantic' | 'procedural'
+- `options.importance` (number): 0.0 to 1.0
+- `options.metadata` (object): Additional tags/data
 
-## Support
+**Returns:** Memory object with `id`
 
+### `memory.search(query, limit)`
+
+Search memories semantically.
+
+**Parameters:**
+- `query` (string): Search query (natural language)
+- `limit` (number): Max results (default: 10)
+
+**Returns:** Array of SearchResult objects
+
+### `memory.get_context(query, limit)`
+
+Get formatted context for prompt injection.
+
+**Parameters:**
+- `query` (string): What context do you need?
+- `limit` (number): Max memories (default: 5)
+
+**Returns:** Formatted string ready for prompt
+
+### `memory.stats()`
+
+Get usage statistics.
+
+**Returns:** Object with `total_memories`, `memory_types`, `operations_this_month`
+
+## 💰 Pricing
+
+### FREE Plan
+- 10,000 operations/month
+- 1GB storage
+- Community support
+- **Perfect for side projects**
+
+### Pro Plan ($99/mo)
+- 1M operations/month
+- 10GB storage
+- Email support
+- 99.9% SLA
+
+### Enterprise (Custom)
+- Unlimited operations
+- Unlimited storage
+- Dedicated support
+- Self-hosted option
+
+## 🔗 Links
+
+- **Homepage:** https://memorylayer.clawbot.hk
+- **Dashboard:** https://dashboard.memorylayer.clawbot.hk
+- **API Docs:** https://memorylayer.clawbot.hk/docs
+- **ClawdHub:** https://clawhub.ai/skills/memorylayer
+
+## 📝 Examples
+
+See the `examples/` directory for:
+- `basic-usage.js` - Simple remember + search demo
+- `agent-integration.js` - Agent workflow integration
+- `token-savings-demo.js` - Before/after ROI comparison
+
+## 🤝 Support
+
+- **Documentation:** https://memorylayer.clawbot.hk/docs
+- **Issues:** GitHub Issues
 - **Community:** Discord (link in docs)
-- **Issues:** GitHub (link in docs)
-- **Email:** support@quantech.co
+
+## 📄 License
+
+MIT
 
 ---
 
-Built by [QuantechCo](https://quantech.co) 🚀
+**Built by [QuantechCo](https://github.com/davidhx1000-cloud)** | Powered by [MemoryLayer](https://memorylayer.clawbot.hk)
